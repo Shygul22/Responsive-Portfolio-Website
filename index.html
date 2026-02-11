@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Main Container */
+        .resume-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: white;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-right: 3px solid #e0e0e0;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 35px;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .skills-list li:last-child {
+            border-bottom: none;
+        }
+
+        .language-item {
+            padding: 8px 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 50px;
+        }
+
+        .main-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .main-content .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .experience-item,
+        .education-item,
+        .project-item {
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+        }
+
+        .item-left {
+            color: #555;
+        }
+
+        .company-name,
+        .institution-name {
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .date-range {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .item-right h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .item-right p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .reference-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .reference-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .reference-item .position {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .reference-item .contact-info {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .resume-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 3px solid #e0e0e0;
+            }
+
+            .experience-item,
+            .education-item,
+            .project-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .reference-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .resume-container {
+                margin: 0;
+            }
+
+            .main-content {
+                padding: 30px 25px;
+            }
+
+            .sidebar {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="resume-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="profile-image">
+                    <!-- Profile image -->
+                    <img src="./image.png" alt="Saravanakumar B"
+                        onerror="this.src='data:image/svg+xml,%3Csvg width=%22150%22 height=%22150%22 viewBox=%220 0 150 150%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Ccircle cx=%2275%22 cy=%2275%22 r=%2275%22 fill=%22%23ddd%22/%3E%3Ccircle cx=%2275%22 cy=%2260%22 r=%2225%22 fill=%22%23999%22/%3E%3Cellipse cx=%2275%22 cy=%22130%22 rx=%2245%22 ry=%2235%22 fill=%22%23999%22/%3E%3C/svg%3E'">
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>About Me</h2>
+                <p style="font-size: 0.9rem; color: #555;">
+                    Aspiring Computer Science Engineer passionate about technology and innovation.
+                    Dedicated to creating impactful solutions through code and design.
+                </p>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>Contact</h2>
+                <div class="contact-item">
+                    <strong>Address:</strong>
+                    Ulundurpet, Kallakuruchi District, 606107
+                </div>
+                <div class="contact-item">
+                    <strong>Mobile:</strong>
+                    +91 7708220774
+                </div>
+                <div class="contact-item">
+                    <strong>Email:</strong>
+                    saravanakumarb.cs25@bitsathy.ac.in
+                </div>
+                <div class="contact-item">
+                    <strong>LinkedIn:</strong>
+                    linkedin.com/in/saravanakumar-b
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>Skills</h2>
+                <ul class="skills-list">
+                    <li>Python</li>
+                    <li>Java</li>
+                    <li>C++</li>
+                    <li>HTML/CSS</li>
+                    <li>JavaScript</li>
+                    <li>SQL</li>
+                    <li>Data Structures & Algorithms</li>
+                    <li>Object-Oriented Programming</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>Language</h2>
+                <div class="language-item">English (Fluent)</div>
+                <div class="language-item">Tamil (Native)</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h1>Saravanakumar B</h1>
+            <p class="subtitle">Computer Science Engineering Student</p>
+
+            <!-- Experience Section -->
+            <section class="section">
+                <h2 class="section-title">Experience</h2>
+                <p style="color: #888; font-style: italic;">Experience details to be added...</p>
+            </section>
+
+            <!-- Education Section -->
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+
+                <div class="education-item">
+                    <div class="item-left">
+                        <div class="institution-name">Bannari Amman Institute of Technology</div>
+                        <div class="date-range">2025 - 2029</div>
+                    </div>
+                    <div class="item-right">
+                        <h3>Bachelor of Engineering - Computer Science</h3>
+                        <p>Pursuing B.E. in Computer Science and Engineering, focusing on software development,
+                            algorithms, and modern technologies.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reference Section -->
+            <section class="section">
+                <h2 class="section-title">Reference</h2>
+                <p style="color: #888; font-style: italic;">References available upon request.</p>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
